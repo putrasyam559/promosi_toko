@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Produk — Azlan Frozen Food</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="admin-topbar">
+    <a class="admin-brand" href="index.html">
+      <span class="admin-brand-mark" aria-hidden="true">❄</span>
+      <span><strong>Azlan Frozen Food</strong><small>Panel pengelolaan produk</small></span>
+    </a>
+    <a class="store-link" href="index.html">← Lihat toko</a>
+  </header>
+
+  <main class="admin-shell">
+    <div class="notice hidden" id="notice" role="status" aria-live="polite"></div>
+
+    <section class="auth-panel hidden" id="setupPanel">
+      <span class="eyebrow">Langkah pertama</span>
+      <h1>Buat akun admin</h1>
+      <p>Gunakan token setup yang kamu simpan di file konfigurasi server. Form ini hanya aktif sebelum admin pertama dibuat.</p>
+      <form id="setupForm" class="auth-form">
+        <label>Token setup
+          <input name="setupToken" type="password" autocomplete="off" required />
+        </label>
+        <label>Nama pengguna
+          <input name="username" minlength="3" maxlength="80" autocomplete="username" required />
+        </label>
+        <label>Kata sandi
+          <input name="password" type="password" minlength="12" autocomplete="new-password" required />
+          <small>Minimal 12 karakter.</small>
+        </label>
+        <button class="button button-primary" type="submit">Buat akun dan masuk</button>
+      </form>
+    </section>
+
+    <section class="auth-panel hidden" id="loginPanel">
+      <span class="eyebrow">Akses pemilik</span>
+      <h1>Masuk ke panel produk</h1>
+      <p>Atur katalog, tandai produk favorit, dan kelola diskon dari satu tempat.</p>
+      <form id="loginForm" class="auth-form">
+        <label>Nama pengguna
+          <input name="username" autocomplete="username" required />
+        </label>
+        <label>Kata sandi
+          <input name="password" type="password" autocomplete="current-password" required />
+        </label>
+        <button class="button button-primary" type="submit">Masuk</button>
+      </form>
+    </section>
+
+    <section class="dashboard hidden" id="dashboard">
+      <div class="dashboard-heading">
+        <div>
+          <span class="eyebrow">Katalog toko</span>
+          <h1>Kelola produk</h1>
+          <p>Perubahan yang disimpan akan langsung terlihat di katalog customer.</p>
+        </div>
+        <div class="heading-actions">
+          <span class="admin-user" id="adminUsername"></span>
+          <button class="button button-quiet" id="logoutBtn" type="button">Keluar</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div>
+          <strong id="productCount">0 produk</strong>
+          <p>Kelola informasi, harga, favorit, dan promo produk.</p>
+        </div>
+        <div class="toolbar-actions">
+          <button class="button button-outline hidden" id="importSeedBtn" type="button">Muat katalog awal</button>
+          <button class="button button-primary" id="addProductBtn" type="button">+ Tambah produk</button>
+        </div>
+      </div>
+
+      <div class="empty-admin hidden" id="emptyAdmin">
+        <span aria-hidden="true">📦</span>
+        <h2>Katalog masih kosong</h2>
+        <p>Muat katalog awal Azlan atau tambahkan produk pertama secara manual.</p>
+      </div>
+      <div class="admin-product-grid" id="adminProducts"></div>
+    </section>
+  </main>
+
+  <div class="editor-backdrop hidden" id="editorBackdrop" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <section class="editor-dialog">
+      <header class="editor-header">
+        <div>
+          <span class="eyebrow">Informasi katalog</span>
+          <h2 id="editorTitle">Tambah produk</h2>
+        </div>
+        <button class="close-button" id="closeEditorBtn" type="button" aria-label="Tutup form">×</button>
+      </header>
+
+      <form id="productForm">
+        <input type="hidden" name="id" />
+        <input type="hidden" name="isNew" value="true" />
+        <div class="form-grid">
+          <label class="span-two">Nama produk
+            <input name="name" maxlength="180" required />
+          </label>
+          <label>Kategori
+            <select name="category" required></select>
+          </label>
+          <label>Label kecil (opsional)
+            <input name="badge" maxlength="80" placeholder="Contoh: Favorit kuliner" />
+          </label>
+          <label class="span-two">Ukuran / keterangan singkat
+            <input name="unit" maxlength="120" placeholder="Contoh: 500 gr / 1 kg" required />
+          </label>
+          <label class="span-two">Deskripsi produk
+            <textarea name="shortDesc" rows="3" maxlength="1000" required></textarea>
+          </label>
+          <label class="span-two">Foto produk
+            <input name="image" maxlength="500" placeholder="images/foto.jpg atau https://..." />
+            <small>Isi alamat gambar atau pilih file di bawah (JPG, PNG, WebP, maks. 5 MB).</small>
+          </label>
+          <label class="span-two file-input-label">Unggah foto
+            <input name="imageFile" type="file" accept="image/jpeg,image/png,image/webp" />
+          </label>
+          <section class="pricing-panel span-two" aria-labelledby="pricingTitle">
+            <div class="pricing-heading">
+              <h3 id="pricingTitle">Harga dan potongan</h3>
+              <p>Isi harga normal untuk setiap varian. Harga utama katalog otomatis memakai varian dengan harga terendah.</p>
+            </div>
+            <div class="variant-editor-heading">
+              <strong>Daftar varian dan harga normal</strong>
+              <span>Harga diisi dengan angka saja: Rp29.000 ditulis 29000</span>
+            </div>
+            <div class="variant-editor-list" id="variantRows"></div>
+            <button class="button button-outline add-variant-button" id="addVariantBtn" type="button">+ Tambah varian</button>
+            <label class="discount-field">Potongan diskon (%)
+              <input name="discountPercent" type="number" min="0" max="90" step="1" value="0" required />
+              <small>Diskon diterapkan ke semua harga varian. Isi 0 jika tidak ada diskon.</small>
+            </label>
+            <div class="price-calculation" id="priceCalculation" aria-live="polite">
+              <div>
+                <span>Harga utama (normal)</span>
+                <strong id="mainPricePreview">—</strong>
+                <small>Diambil dari varian termurah</small>
+              </div>
+              <div>
+                <span>Harga utama setelah diskon</span>
+                <strong id="discountedMainPricePreview">—</strong>
+                <small id="discountSavingPreview">Isi harga varian untuk melihat simulasi.</small>
+              </div>
+            </div>
+          </section>
+          <label>Warna label
+            <select name="badgeType">
+              <option value="amber">Kuning</option>
+              <option value="sage">Hijau</option>
+              <option value="hot">Oranye</option>
+            </select>
+          </label>
+          <label class="span-two">Spesifikasi
+            <input name="specs" maxlength="1000" />
+          </label>
+          <label class="span-two">Cara penyimpanan
+            <input name="storage" maxlength="500" />
+          </label>
+          <label class="favorite-toggle span-two">
+            <input name="isFavorite" type="checkbox" />
+            <span>Tandai sebagai produk favorit dan tampilkan lebih atas</span>
+          </label>
+        </div>
+        <div class="editor-actions">
+          <button class="button button-quiet" id="cancelEditorBtn" type="button">Batal</button>
+          <button class="button button-primary" id="saveProductBtn" type="submit">Simpan produk</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.DS_Store
+**/api/config.php
+**/uploads/*
+!**/uploads/.htaccess
+/public_html/toko.zip
+echo "**/config.php" >> .gitignore
+

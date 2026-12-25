@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 660" width="800" height="660">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E1A17"/>
+      <stop offset="100%" stop-color="#332A24"/>
+    </linearGradient>
+    <linearGradient id="steakGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#B93829"/>
+      <stop offset="100%" stop-color="#7F1D1D"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D94E28"/>
+    </linearGradient>
+    <linearGradient id="iceGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="660" rx="36" fill="url(#bg)"/>
+  <!-- Subtle Cold Frost Glow -->
+  <circle cx="650" cy="120" r="180" fill="#38BDF8" opacity="0.10"/>
+  <circle cx="140" cy="540" r="190" fill="#D94E28" opacity="0.14"/>
+
+  <!-- Top Left Card: Beef Steak & Slice -->
+  <g transform="translate(46, 46)">
+    <rect width="340" height="270" rx="24" fill="#2A231F" stroke="#443830" stroke-width="1.5"/>
+    <rect x="20" y="20" width="126" height="28" rx="14" fill="#D94E28" opacity="0.22"/>
+    <text x="83" y="39" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#FDA4AF" text-anchor="middle">DAGING SAPI PREMIUM</text>
+    <!-- Marbled Steak Shape -->
+    <path d="M85 110 C120 75, 225 72, 262 115 C288 148, 265 205, 205 215 C140 225, 65 190, 62 150 C60 130, 70 122, 85 110 Z" fill="url(#steakGrad)" stroke="#FCA5A5" stroke-width="2" stroke-opacity="0.35"/>
+    <!-- Marbling lines -->
+    <path d="M105 130 Q145 118 180 135 M130 165 Q175 152 225 162 M155 188 Q195 182 220 192 M115 148 Q135 162 150 185" fill="none" stroke="#FEE2E2" stroke-width="3" stroke-linecap="round" opacity="0.72"/>
+    <circle cx="230" cy="125" r="8" fill="#FEE2E2" opacity="0.5"/>
+    <text x="24" y="246" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#FAF6F0">Sirloin, Tenderloin &amp; Beef Slice</text>
+  </g>
+
+  <!-- Top Right Card: Ayam Utuh & Fillet -->
+  <g transform="translate(414, 46)">
+    <rect width="340" height="270" rx="24" fill="#2A231F" stroke="#443830" stroke-width="1.5"/>
+    <rect x="20" y="20" width="128" height="28" rx="14" fill="#F59E0B" opacity="0.2"/>
+    <text x="84" y="39" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#FDE68A" text-anchor="middle">UNGGAS &amp; FILLET</text>
+    <!-- Fillet & Poultry Shapes -->
+    <ellipse cx="145" cy="145" rx="68" ry="44" transform="rotate(-12 145 145)" fill="#FDE4CF" stroke="#F59E0B" stroke-width="1.5" stroke-opacity="0.4"/>
+    <ellipse cx="215" cy="162" rx="58" ry="38" transform="rotate(14 215 162)" fill="#F9D0B0" stroke="#F59E0B" stroke-width="1.5" stroke-opacity="0.4"/>
+    <path d="M115 135 Q148 122 178 142" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+    <text x="24" y="246" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#FAF6F0">Ayam Utuh, Paha/Dada Fillet &amp; Bebek</text>
+  </g>
+
+  <!-- Bottom Left Card: Ikan Dori & Kambing -->
+  <g transform="translate(46, 344)">
+    <rect width="340" height="270" rx="24" fill="#2A231F" stroke="#443830" stroke-width="1.5"/>
+    <rect x="20" y="20" width="134" height="28" rx="14" fill="#38BDF8" opacity="0.18"/>
+    <text x="87" y="39" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#BAE6FD" text-anchor="middle">SEAFOOD &amp; KAMBING</text>
+    <!-- Dory Fillet -->
+    <path d="M68 155 C95 110, 175 102, 232 132 C265 148, 278 170, 255 186 C215 206, 110 198, 68 155 Z" fill="#F8FAFC" stroke="#BAE6FD" stroke-width="2.5"/>
+    <path d="M105 152 L195 148 M120 168 L215 165" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
+    <!-- Ice Crystal Icon -->
+    <g transform="translate(278, 86)" stroke="#7DD3FC" stroke-width="2.2" stroke-linecap="round">
+      <line x1="0" y1="-16" x2="0" y2="16"/>
+      <line x1="-14" y1="-8" x2="14" y2="8"/>
+      <line x1="-14" y1="8" x2="14" y2="-8"/>
+    </g>
+    <text x="24" y="246" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#FAF6F0">Ikan Dori Fillet &amp; Daging Kambing</text>
+  </g>
+
+  <!-- Bottom Right Card: Sosis & Nugget -->
+  <g transform="translate(414, 344)">
+    <rect width="340" height="270" rx="24" fill="url(#goldGrad)"/>
+    <rect x="20" y="20" width="136" height="28" rx="14" fill="#1C1917" opacity="0.22"/>
+    <text x="88" y="39" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">OLAHAN BEKU LENGKAP</text>
+    <!-- Sausages & Nuggets -->
+    <rect x="65" y="96" width="110" height="32" rx="16" transform="rotate(-10 120 112)" fill="#7C2D12"/>
+    <rect x="85" y="136" width="116" height="32" rx="16" transform="rotate(-6 143 152)" fill="#9A3412"/>
+    <rect x="205" y="102" width="54" height="44" rx="14" transform="rotate(12 232 124)" fill="#FDE68A"/>
+    <rect x="218" y="156" width="58" height="42" rx="14" transform="rotate(-8 247 177)" fill="#FCD34D"/>
+    <text x="24" y="220" font-family="system-ui, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">Aneka Nugget &amp; Sosis</text>
+    <text x="24" y="245" font-family="system-ui, sans-serif" font-size="13" font-weight="500" fill="#FFFBEB">Cocok untuk Rumah Tangga, Kafe &amp; Resto</text>
+  </g>
+</svg>

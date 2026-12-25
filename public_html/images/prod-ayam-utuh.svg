@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1C1917" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="480" fill="url(#cardBg)"/>
+  <circle cx="540" cy="95" r="140" fill="#B45309" opacity="0.10"/>
+  <circle cx="110" cy="400" r="120" fill="#B45309" opacity="0.08"/>
+  <!-- Minimalist Slate / Board Surface -->
+  <ellipse cx="320" cy="275" rx="220" ry="128" fill="#FFFFFF" opacity="0.55" filter="url(#softShadow)"/>
+  <ellipse cx="320" cy="270" rx="208" ry="118" fill="#FAF6F0" stroke="#B45309" stroke-opacity="0.18" stroke-width="2"/>
+  
+    <g filter="url(#softShadow)">
+      <path d="M210 260 C210 185, 295 162, 365 188 C425 210, 448 265, 420 315 C395 356, 305 362, 248 335 C220 322, 210 292, 210 260 Z" fill="#FAD6B8" stroke="#D97706" stroke-width="2"/>
+      <ellipse cx="265" cy="215" rx="34" ry="22" transform="rotate(-25 265 215)" fill="#F7C59F"/>
+      <ellipse cx="385" cy="312" rx="42" ry="24" transform="rotate(15 385 312)" fill="#F4B88C"/>
+      <path d="M275 245 Q325 225 375 255" fill="none" stroke="#FFF7ED" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+    </g>
+    
+  <!-- Subtle Snow/Cold Sparkles -->
+  <g stroke="#B45309" stroke-width="2" stroke-linecap="round" opacity="0.45">
+    <line x1="548" y1="64" x2="548" y2="86"/>
+    <line x1="537" y1="75" x2="559" y2="75"/>
+    <line x1="540" y1="67" x2="556" y2="83"/>
+    <line x1="540" y1="83" x2="556" y2="67"/>
+  </g>
+</svg>
